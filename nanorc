@@ -1,0 +1,59 @@
+## ========= Nano Config =========
+## General UI
+set linenumbers
+set indicator
+set softwrap
+set smooth
+set mouse
+
+## UI Colors (Gruvbox-like)
+set titlecolor brightwhite,blue
+set statuscolor brightwhite,magenta
+set selectedcolor black,green
+
+## ========= Syntax Highlighting =========
+## Include default rules (from system)
+include "/usr/share/nano/*.nanorc"
+
+## Python
+syntax "python" "\.py$"
+color brightyellow "\<(def|class|return|import|from|as|if|elif|else|while|for|try|except|with|lambda)\>"
+color brightcyan "[0-9]+"
+color brightgreen "\".*\"|\'.*\'"
+color brightred "#.*"
+
+## Bash / Shell
+syntax "sh" "\.sh$"
+color brightcyan "\<(if|then|else|fi|for|while|do|done|case|esac)\>"
+color brightgreen "\".*\"|\'.*\'"
+color brightyellow "\<(echo|printf|read|export|alias|function)\>"
+color brightred "#.*"
+
+## YAML
+syntax "yaml" "\.ya?ml$"
+color brightcyan ":[[:space:]]"
+color brightyellow "true|false|null"
+color brightgreen "\".*\"|\'.*\'"
+color brightred "#.*"
+
+## JSON
+syntax "json" "\.json$"
+color brightcyan "\"[^\"]+\"(?=[[:space:]]*:)"
+color brightgreen "[0-9]+|true|false|null"
+color brightyellow "\".*\""
+color brightred "//.*"
+
+## HTML
+syntax "html" "\.html?$"
+color brightcyan "<[^> ]+"
+color brightyellow " (href|src|class|id|alt)="
+color brightgreen "\".*\""
+color brightred "<!--.*-->"
+
+## Docker / Compose
+syntax "docker" "(Dockerfile|\.dockerfile|\.dockerignore|docker-compose.*\.ya?ml)"
+color brightyellow "\<(FROM|RUN|CMD|LABEL|EXPOSE|ENV|ADD|COPY|ENTRYPOINT|VOLUME|USER|WORKDIR|ARG|ONBUILD|STOPSIGNAL|HEALTHCHECK|SHELL)\>"
+color brightgreen "\".*\"|\'.*\'"
+color brightred "#.*"
+
+## ========= End =========
